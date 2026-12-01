@@ -78,7 +78,8 @@ Versafy — шаблон карточки изменений. Эталон к «
    Старое и новое значения выводятся курсивом, название поля — прямым шрифтом.
    Решения «принято», «изменено» и «отменено» показываются оформлением нового значения в цвете решения
    (отменённое зачёркнуто), при «изменено» на месте нового значения стоит изменённое. «Обсудить» и «отложено»
-   показываются отметкой; у «обсудить» под строкой серым выводится контекст.
+   показываются отметкой; у «обсудить» под строкой выводится контекст курсивом, цветом текста
+   отметки «обсудить».
 8. Всплывающий ряд. При наведении на неактивный блок над ним справа появляется тулбар кнопок-значков
    с подсказками:
    у блока значения — «Принять», «Изменить», «Обсудить», «Отложить», «Отменить», затем «Скопировать старое
@@ -179,6 +180,7 @@ Versafy — шаблон карточки изменений. Эталон к «
 .cc-io :is(.cc-ov,.cc-nv),.cc-row[data-blk^="m"]:not(.cc-on) textarea{font-style:italic}.cc-row.s-macc:not(.cc-on) textarea[id^="m"]{color:color-mix(in srgb,var(--text-accent),var(--text-success))}
 .cc-row.s-canc[data-blk^="m"]:not(.cc-on) .cc-q{background:var(--bg-danger);color:var(--text-danger);text-decoration:line-through;border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.cc-row.s-post[data-blk^="m"]:not(.cc-on) .cc-q{font-size:12px;color:var(--text-secondary)}
 .cc-row:is(.s-canc,.s-post)[data-blk^="m"]:not(.cc-on) .cc-q a{color:inherit}.cc-row:is(.s-canc,.s-post)[data-blk^="m"]:not(.cc-on) textarea,.cc-row.s-canc[data-blk^="m"]:not(.cc-on) .cc-tag{display:none}
+.cc-grp .cc-row.s-disc:not(.cc-on) .cc-usr .cc-val{color:var(--text-warning);font-style:italic}
 </style>
 <div id="rows" style="padding:2rem 0 0.5rem"></div>
 <div class="cc-btns" id="fin" style="margin-top:14px"><div class="cc-cpw"><button id="copyBtn"><i class="ti ti-copy" aria-hidden="true"></i> Скопировать</button><div id="cpMsg" role="status"></div></div><button id="sendBtn">Отправить ↗</button></div>
