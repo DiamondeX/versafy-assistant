@@ -101,7 +101,9 @@ Versafy — шаблон карточки изменений. Эталон к «
    Название объекта в заголовке без ссылки выводится цветом ссылки без подчёркивания.
 10. У блоков вопросов кнопки «Принять», «Отложить», «Отменить». Отметка меняется только нажатием другой кнопки;
    «Принять» без ответа не срабатывает. У неактивного вопроса поле ответа занимает одну строку; если ответ
-   введён, он выводится без рамки поля, курсивом. Неактивный вопрос по решению:
+   введён, он выводится без рамки поля, курсивом, вплотную к вопросу: расстояние между вопросом и ответом
+   не больше, чем между строками ответа. Неактивные блоки вопросов отделены друг от друга чуть больше,
+   чем неактивные блоки значений (на 6 пикселей). Неактивный вопрос по решению:
    «принято» — отметка «принято», ответ в цвете текста этой отметки, без фона;
    «отложено» — текст вопроса цветом и размером текста отметки «отложено», отметка остаётся; поле ответа
    и черновик не выводятся (черновик виден в активном блоке и передаётся в собранном тексте);
@@ -181,6 +183,8 @@ Versafy — шаблон карточки изменений. Эталон к «
 .cc-row.s-canc[data-blk^="m"]:not(.cc-on) .cc-q{background:var(--bg-danger);color:var(--text-danger);text-decoration:line-through;border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.cc-row.s-post[data-blk^="m"]:not(.cc-on) .cc-q{font-size:12px;color:var(--text-secondary)}
 .cc-row:is(.s-canc,.s-post)[data-blk^="m"]:not(.cc-on) .cc-q a{color:inherit}.cc-row:is(.s-canc,.s-post)[data-blk^="m"]:not(.cc-on) textarea,.cc-row.s-canc[data-blk^="m"]:not(.cc-on) .cc-tag{display:none}
 .cc-grp .cc-row.s-disc:not(.cc-on) .cc-usr .cc-val{color:var(--text-warning);font-style:italic}
+.cc-grp .cc-row[data-blk^="m"]:not(.cc-on){padding-top:6px;padding-bottom:6px}.cc-grp .cc-row[data-blk^="m"]:not(.cc-on) .cc-tag{margin-top:-2px;margin-bottom:-2px}
+.cc-grp .cc-row[data-blk^="m"]:not(.cc-on):not(.s-post):not(.s-canc) textarea.cc-fill{display:block;margin-top:-1px!important;padding-top:0;padding-bottom:0;border-width:0;line-height:1.5}
 </style>
 <div id="rows" style="padding:2rem 0 0.5rem"></div>
 <div class="cc-btns" id="fin" style="margin-top:14px"><div class="cc-cpw"><button id="copyBtn"><i class="ti ti-copy" aria-hidden="true"></i> Скопировать</button><div id="cpMsg" role="status"></div></div><button id="sendBtn">Отправить ↗</button></div>
