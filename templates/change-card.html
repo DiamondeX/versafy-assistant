@@ -61,8 +61,8 @@ Versafy — шаблон карточки изменений. Эталон к «
    появляется «Данные скопированы».
 6. Активный блок. Активным может быть не больше одного блока: тот, по которому кликнули, в который перешли
    клавишей Tab или в котором находится фокус ввода. При открытии карточки активного блока нет. Блок перестаёт
-   быть активным, когда активным становится другой блок, при клике или тапе вне блоков и по кнопке
-   «Минимизировать». Только активный блок имеет собственную рамку и показывает название
+   быть активным, когда активным становится другой блок, при клике или тапе вне блоков (в том числе вне окна
+   карточки, например в чате: окно карточки теряет фокус) и по кнопке «Минимизировать». Только активный блок имеет собственную рамку и показывает название
    объекта, надписи «Было» и «Станет», источник, варианты ответов, кнопки решений с текстом и стрелки перехода.
    У активного блока значения отметка решения стоит после названия поля. Пустое «было» не выводится, и «станет»
    занимает всю ширину. При наведении на «Было», «Станет» или «Изменено на» в строке надписи появляется кнопка
@@ -75,6 +75,7 @@ Versafy — шаблон карточки изменений. Эталон к «
    значением без старого. Длинное значение обрезается до трёх строк со ссылкой «Показать полностью» в самом тексте;
    нажатие раскрывает значение, «Свернуть» сворачивает его обратно. Эти нажатия не делают блок активным
    и не снимают активность; раскрытое значение остаётся раскрытым и в активном, и в неактивном виде блока.
+   Старое и новое значения выводятся курсивом, название поля — прямым шрифтом.
    Решения «принято», «изменено» и «отменено» показываются оформлением нового значения в цвете решения
    (отменённое зачёркнуто), при «изменено» на месте нового значения стоит изменённое. «Обсудить» и «отложено»
    показываются отметкой; у «обсудить» под строкой серым выводится контекст.
@@ -99,7 +100,13 @@ Versafy — шаблон карточки изменений. Эталон к «
    Название объекта в заголовке без ссылки выводится цветом ссылки без подчёркивания.
 10. У блоков вопросов кнопки «Принять», «Отложить», «Отменить». Отметка меняется только нажатием другой кнопки;
    «Принять» без ответа не срабатывает. У неактивного вопроса поле ответа занимает одну строку; если ответ
-   введён, он выводится без рамки поля.
+   введён, он выводится без рамки поля, курсивом. Неактивный вопрос по решению:
+   «принято» — отметка «принято», ответ в цвете текста этой отметки, без фона;
+   «отложено» — текст вопроса цветом и размером текста отметки «отложено», отметка остаётся; поле ответа
+   и черновик не выводятся (черновик виден в активном блоке и передаётся в собранном тексте);
+   «отменено» — текст вопроса зачёркнут и оформлен как отменённое значение (красный текст на красноватом
+   фоне); отметка и поле ответа не выводятся;
+   без решения — как описано выше.
 11. Текст, сохранённый по «Изменить» или «Обсудить», выводится в активном блоке под частями «Было» и «Станет»
    («Изменено на», «Контекст для обсуждения»); «Станет» хранит исходное предложение. После «Изменить» кнопка
    «Принять» принимает исходное «Станет». Текст, введённый в поле «Изменить» или «Обсудить», сохраняется и при
@@ -169,6 +176,9 @@ Versafy — шаблон карточки изменений. Эталон к «
 .cc-flash,.cc-row.cc-flash{outline:2px solid var(--text-accent);outline-offset:2px}
 .cc-cpw{display:flex;flex-direction:column;flex:1 1 30%}.cc-cpw button{flex:0 0 auto;width:100%}#cpMsg{font-size:12px;margin-top:4px}
 @media (min-width:560px){.cc-vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.cc-vs.cc-vs1{grid-template-columns:minmax(0,1fr)}.cc-vs2{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.cc-vs2:not(.cc-vs1) .cc-arw{transform:none}.cc-btns button,.cc-cpw{flex:0 0 auto}#rows .cc-grp .cc-tb{right:158px}}
+.cc-io :is(.cc-ov,.cc-nv),.cc-row[data-blk^="m"]:not(.cc-on) textarea{font-style:italic}.cc-row.s-macc:not(.cc-on) textarea[id^="m"]{color:color-mix(in srgb,var(--text-accent),var(--text-success))}
+.cc-row.s-canc[data-blk^="m"]:not(.cc-on) .cc-q{background:var(--bg-danger);color:var(--text-danger);text-decoration:line-through;border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.cc-row.s-post[data-blk^="m"]:not(.cc-on) .cc-q{font-size:12px;color:var(--text-secondary)}
+.cc-row:is(.s-canc,.s-post)[data-blk^="m"]:not(.cc-on) .cc-q a{color:inherit}.cc-row:is(.s-canc,.s-post)[data-blk^="m"]:not(.cc-on) textarea,.cc-row.s-canc[data-blk^="m"]:not(.cc-on) .cc-tag{display:none}
 </style>
 <div id="rows" style="padding:2rem 0 0.5rem"></div>
 <div class="cc-btns" id="fin" style="margin-top:14px"><div class="cc-cpw"><button id="copyBtn"><i class="ti ti-copy" aria-hidden="true"></i> Скопировать</button><div id="cpMsg" role="status"></div></div><button id="sendBtn">Отправить ↗</button></div>
@@ -207,9 +217,9 @@ return K.map(k=>{const r=R.map((x,i)=>gk(x)===k?i:-1).filter(i=>i>=0),m=M.map((x
 function tbHTML(i){const s=state[i],cp=(k,l,c)=>`<button${c} data-na data-tcp="${k}${i}" data-tip="${l}" aria-label="${l}"><i class="ti ti-copy" aria-hidden="true"></i></button>`;
 return `<div class="cc-tb">${TB.map(([k,l,ic,c,bg,na])=>`<button data-tb${na?' data-na':''} data-a="${k}" data-i="${i}" data-tip="${l}" aria-label="${l}" style="color:${c}${s.a===k?';background:'+bg:''}"${s.o?' disabled':''}><i class="ti ti-${ic}" aria-hidden="true"></i></button>`).join('')}<span class="cc-sep"></span>${hasW(R[i])?cp('w','Скопировать старое значение',' class="cc-dim"')+'<span class="cc-arw" aria-hidden="true">➜</span>':''}${cp('n','Скопировать новое значение','')}</div>`}
 function offHTML(r,i){const s=state[i],hw=hasW(r),nv=shown(i),w=hw?r.w:'',lv=w.length+nv.length,ml=/\n/.test(w+nv),dc={acc:'cc-dv cc-d-acc',edit:'cc-dv cc-d-edit',canc:'cc-dv cc-d-canc'}[s.a]||'',tag=s.a==='disc'||s.a==='post'?tagHTML(s.a):'';
-if(!ml&&lv<=100){const pair=`${hw?esc(w)+' ':''}${ARW} <span class="${dc}">${esc(nv)}</span>`;
+if(!ml&&lv<=100){const pair=`${hw?'<span class="cc-ov">'+esc(w)+'</span> ':''}${ARW} <span class="${dc} cc-nv">${esc(nv)}</span>`;
 return r.f.length+lv<=100?`<div class="cc-l"><span class="cc-fn">${esc(r.f)}:</span> ${pair}${tag}</div>`:`<div class="cc-f">${esc(r.f)}${tag}</div><div class="cc-l">${pair}</div>`}
-return `<div class="cc-f">${esc(r.f)}${tag}</div><div class="cc-vs2${hw?'':' cc-vs1'}">${hw?valHTML('z'+i,w,''):''}${ARW}${valHTML('y'+i,nv,dc)}</div>`}
+return `<div class="cc-f">${esc(r.f)}${tag}</div><div class="cc-vs2${hw?'':' cc-vs1'}">${hw?valHTML('z'+i,w,'cc-ov'):''}${ARW}${valHTML('y'+i,nv,dc+' cc-nv')}</div>`}
 function rowHTML(r,i){const s=state[i],t=s.a?tagHTML(s.a):'',ed=s.a==='edit',hw=hasW(r);
 const ex=ed?['Изменено на',s.e]:s.a==='disc'?['Контекст для обсуждения',s.c]:null;
 return `<div class="cc-row ${s.a?'s-'+s.a:''}${act==='r'+i?' cc-on':''}" data-blk="r${i}" tabindex="0">${tbHTML(i)}
@@ -238,7 +248,7 @@ function render(){document.getElementById('rows').innerHTML=G.map((g,x)=>`<div c
 function renderRow(i,f){document.querySelector(`[data-blk="r${i}"]`).outerHTML=rowHTML(R[i],i);fitIn('r'+i);if(state[i].o){syncOpts('t'+i);document.getElementById('t'+i).focus()}else if(f)refocus(`[data-blk="r${i}"] .cc-btns [data-a="${f}"]`)}
 function refocus(q){const b=document.querySelector(q);if(b)b.focus({preventScroll:true})}
 function mtbHTML(i){const st=ms[i].st;return `<div class="cc-tb">${[['acc','Принять','check',MT.acc[2],MT.acc[1]],['post','Отложить','clock','var(--text-secondary)','var(--bg-neutral,var(--surface-1))'],['canc','Отменить','x','var(--text-danger)','var(--bg-danger)']].map(([k,l,ic,c,bg])=>`<button data-tb data-na data-mb="${k}" data-mi="${i}" data-tip="${l}" aria-label="${l}" style="color:${c}${st===k?';background:'+bg:''}"><i class="ti ti-${ic}" aria-hidden="true"></i></button>`).join('')}</div>`}
-function mrowHTML(m,i){const st=ms[i].st;return `<div class="cc-row ${st==='acc'?'s-macc':st?'s-'+st:''}${act==='m'+i?' cc-on':''}" data-blk="m${i}" tabindex="0">${mtbHTML(i)}<div class="cc-hd" style="align-items:flex-start"><div style="font-size:14px;line-height:1.5">${qHTML(m)}${st?`<span class="cc-tag" style="background:${MT[st][1]};color:${MT[st][2]}">${MT[st][0]}</span>`:''}</div>${navHTML('m'+i)}</div>
+function mrowHTML(m,i){const st=ms[i].st;return `<div class="cc-row ${st==='acc'?'s-macc':st?'s-'+st:''}${act==='m'+i?' cc-on':''}" data-blk="m${i}" tabindex="0">${mtbHTML(i)}<div class="cc-hd" style="align-items:flex-start"><div style="font-size:14px;line-height:1.5"><span class="cc-q">${qHTML(m)}</span>${st?`<span class="cc-tag" style="background:${MT[st][1]};color:${MT[st][2]}">${MT[st][0]}</span>`:''}</div>${navHTML('m'+i)}</div>
 ${optsHTML('m'+i)}
 <textarea id="m${i}" data-kq="m${i}" rows="2" style="width:100%;margin-top:8px;box-sizing:border-box" placeholder="Ваш ответ"></textarea>
 <div id="me${i}" style="font-size:13px;color:var(--text-danger)"></div>${m.s?`<div class="cc-lbl cc-src">Источник: ${esc(m.s)}</div>`:''}
@@ -282,7 +292,7 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset.ks)fillLis
 document.addEventListener('pointerdown',()=>{down=true},true);
 document.addEventListener('pointercancel',()=>{down=false},true);
 document.addEventListener('pointerup',e=>{down=false;const t=e.target;if(e.pointerType==='touch'&&act&&!blkOf(t)&&!(t&&t.closest&&t.closest('button,a,input,textarea,[role="button"]')))setAct(null)},true);
-window.addEventListener('blur',()=>{down=false});
+window.addEventListener('blur',()=>{down=false;if(!act)return;const a=document.activeElement;if(a&&a.blur&&blkOf(a))a.blur();setAct(null)});
 const noAct=t=>!!(t&&t.closest&&t.closest('[data-na]'));
 document.addEventListener('click',e=>{if(noAct(e.target))return;setAct(blkOf(e.target))},true);
 document.addEventListener('keydown',e=>{down=false;const t=e.target,k=blkOf(t);if(k&&!noAct(t))setAct(k);if(t.dataset&&t.dataset.more&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}},true);
