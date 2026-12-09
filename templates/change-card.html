@@ -76,6 +76,10 @@ Versafy — шаблон карточки изменений. Эталон к «
    нажатие раскрывает значение, «Свернуть» сворачивает его обратно. Эти нажатия не делают блок активным
    и не снимают активность; раскрытое значение остаётся раскрытым и в активном, и в неактивном виде блока.
    Старое и новое значения выводятся курсивом, название поля — прямым шрифтом.
+   Значение (старое, новое или изменённое), которое целиком является ссылкой (начинается с http:// или https://
+   и не содержит пробелов), выводится ссылкой: цветом ссылки (при решении — цветом решения), без подчёркивания;
+   при наведении появляется подчёркивание. Нажатие открывает ссылку в новой вкладке и не делает блок активным
+   и не снимает активность.
    Решения «принято», «изменено» и «отменено» показываются оформлением нового значения в цвете решения
    (отменённое зачёркнуто), при «изменено» на месте нового значения стоит изменённое. «Обсудить» и «отложено»
    показываются отметкой; у «обсудить» под строкой выводится контекст курсивом, цветом текста
@@ -145,6 +149,7 @@ Versafy — шаблон карточки изменений. Эталон к «
 .cc-arw{color:var(--text-secondary);font-size:14px;line-height:21px}.cc-row.cc-on .cc-io{display:none}.cc-row:not(.cc-on) .cc-usr{padding-top:8px}
 .cc-l{font-size:14px;line-height:1.5;word-break:break-word}.cc-fn{font-size:15px;font-weight:500}.cc-f+.cc-l,.cc-f+.cc-vs2{margin-top:4px}
 .cc-vs2{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:start}.cc-vs2.cc-vs1{grid-template-columns:auto minmax(0,1fr);gap:8px}.cc-vs2:not(.cc-vs1) .cc-arw{justify-self:start;transform:rotate(90deg)}
+.cc-lk{cursor:pointer}.cc-lk:not(.cc-d-canc){text-decoration:none}.cc-lk:not(.cc-dv){color:var(--text-accent)}.cc-lk:hover,.cc-lk:focus-visible{text-decoration-line:underline}.cc-lk.cc-d-canc:hover,.cc-lk.cc-d-canc:focus-visible{text-decoration-line:line-through underline}
 .cc-dv{border-radius:4px;padding:1px 4px}.cc-d-acc{background:var(--bg-success);color:var(--text-success)}.cc-d-edit{background:var(--bg-accent);color:var(--text-accent)}.cc-d-canc{background:var(--bg-danger);color:var(--text-danger);text-decoration:line-through}
 .cc-tb{position:absolute;top:-29px;right:8px;display:none;align-items:center;background:var(--surface-popover,var(--surface-2));z-index:3;cursor:default}.cc-row:not(.cc-on):hover .cc-tb{display:flex}
 :is(.cc-tb,.cc-nav,.cc-ga) button,.cc-cp,.cc-ib{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:0;min-height:0;padding:0;border:0!important;box-shadow:none;border-radius:6px;background:var(--fill-ghost-hover,rgba(0,0,0,.05));flex:0 0 auto}
@@ -206,7 +211,9 @@ function setAct(k){if(k===act)return;const o=act,p=o&&document.querySelector(`[d
 if(p){const j=+o.slice(1);if(o[0]==='r'&&state[j].o){state[j].o=null;p.outerHTML=rowHTML(R[j],j)}else p.classList.remove('cc-on')}
 const n=k&&document.querySelector(`[data-blk="${k}"]`);if(n)n.classList.add('cc-on');tune(o);tune(k)}
 const blkOf=t=>{const r=t&&t.closest&&t.closest('[data-blk]');return r?r.dataset.blk:null};
-const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isU=t=>/^https?:\/\/\S+$/i.test(t.trim());
+const vHTML=(t,c)=>isU(t)?`<a class="${c} cc-lk" href="${esc(t.trim())}" target="_blank" rel="noopener noreferrer" data-na>${esc(t)}</a>`:`<span class="${c}">${esc(t)}</span>`;
 const navHTML=k=>`<div class="cc-nav">${[[-1,'up','предыдущему'],[1,'down','следующему']].map(([d,ic,w])=>`<button data-nav="${d}" data-from="${k}" data-tip="К ${w} блоку без решения" aria-label="К ${w} блоку без решения"><i class="ti ti-chevron-${ic}" aria-hidden="true"></i></button>`).join('')}<button data-min data-tip="Минимизировать" aria-label="Минимизировать"><i class="ti ti-arrows-diagonal-minimize-2" aria-hidden="true"></i></button></div>`;
 const cpBtn=(k,l)=>`<button class="cc-cp" data-cp="${k}" data-tip="${l}" aria-label="${l}"><i class="ti ti-copy" aria-hidden="true"></i></button>`;
 const oHTML=r=>r.u?`<a href="${r.u}">${esc(r.o)}</a>`:esc(r.o);
@@ -223,9 +230,9 @@ return K.map(k=>{const r=R.map((x,i)=>gk(x)===k?i:-1).filter(i=>i>=0),m=M.map((x
 function tbHTML(i){const s=state[i],cp=(k,l,c)=>`<button${c} data-na data-tcp="${k}${i}" data-tip="${l}" aria-label="${l}"><i class="ti ti-copy" aria-hidden="true"></i></button>`;
 return `<div class="cc-tb">${TB.map(([k,l,ic,c,bg,na])=>`<button data-tb${na?' data-na':''} data-a="${k}" data-i="${i}" data-tip="${l}" aria-label="${l}" style="color:${c}${s.a===k?';background:'+bg:''}"${s.o?' disabled':''}><i class="ti ti-${ic}" aria-hidden="true"></i></button>`).join('')}<span class="cc-sep"></span>${hasW(R[i])?cp('w','Скопировать старое значение',' class="cc-dim"')+'<span class="cc-arw" aria-hidden="true">➜</span>':''}${cp('n','Скопировать новое значение','')}</div>`}
 function offHTML(r,i){const s=state[i],hw=hasW(r),nv=shown(i),w=hw?r.w:'',lv=w.length+nv.length,ml=/\n/.test(w+nv),dc={acc:'cc-dv cc-d-acc',edit:'cc-dv cc-d-edit',canc:'cc-dv cc-d-canc'}[s.a]||'',tag=s.a==='disc'||s.a==='post'?tagHTML(s.a):'';
-if(!ml&&lv<=100){const pair=`${hw?'<span class="cc-ov">'+esc(w)+'</span> ':''}${ARW} <span class="${dc} cc-nv">${esc(nv)}</span>`;
+if(!ml&&lv<=100){const pair=`${hw?vHTML(w,'cc-ov')+' ':''}${ARW} ${vHTML(nv,dc+' cc-nv')}`;
 return r.f.length+lv<=100?`<div class="cc-l"><span class="cc-fn">${esc(r.f)}:</span> ${pair}${tag}</div>`:`<div class="cc-f">${esc(r.f)}${tag}</div><div class="cc-l">${pair}</div>`}
-return `<div class="cc-f">${esc(r.f)}${tag}</div><div class="cc-vs2${hw?'':' cc-vs1'}">${hw?valHTML('z'+i,w,'cc-ov'):''}${ARW}${valHTML('y'+i,nv,dc+' cc-nv')}</div>`}
+return `<div class="cc-f">${esc(r.f)}${tag}</div><div class="cc-vs2${hw?'':' cc-vs1'}">${hw?valHTML('z'+i,w,'cc-ov',1):''}${ARW}${valHTML('y'+i,nv,dc+' cc-nv',1)}</div>`}
 function rowHTML(r,i){const s=state[i],t=s.a?tagHTML(s.a):'',ed=s.a==='edit',hw=hasW(r);
 const ex=ed?['Изменено на',s.e]:s.a==='disc'?['Контекст для обсуждения',s.c]:null;
 return `<div class="cc-row ${s.a?'s-'+s.a:''}${act==='r'+i?' cc-on':''}" data-blk="r${i}" tabindex="0">${tbHTML(i)}
@@ -237,7 +244,7 @@ return `<div class="cc-row ${s.a?'s-'+s.a:''}${act==='r'+i?' cc-on':''}" data-bl
 ${ex?`<div class="cc-usr${ed?' cc-ao cc-vc':''}"><div class="cc-lbl cc-wn">${ex[0]}</div>${ed?cpBtn('e'+i,'Скопировать изменённое значение'):''}<div class="cc-val">${esc(ex[1])}</div></div>`:''}
 <div class="cc-lbl cc-src">Источник: ${esc(r.s)}</div><div id="ed${i}">${s.o?edHTML(i):''}</div>
 <div class="cc-btns">${[['acc','Принять'],['edit','Изменить'],['disc','Обсудить'],['post','Отложить'],['canc','Отменить']].map(([k,l])=>`<button data-a="${k}" data-i="${i}"${s.o?' disabled':''}>${l}</button>`).join('')}</div></div>`}
-function valHTML(id,t,c){return `<div class="cc-val" id="${id}" data-fit><span class="${c}">${esc(t)}</span><span class="cc-more" role="button" tabindex="0" data-na data-more="${id}" hidden>Показать полностью</span></div>`}
+function valHTML(id,t,c,lk){return `<div class="cc-val" id="${id}" data-fit>${lk?vHTML(t,c):`<span class="${c}">${esc(t)}</span>`}<span class="cc-more" role="button" tabindex="0" data-na data-more="${id}" hidden>Показать полностью</span></div>`}
 const xp={};
 function fit(el){if(el.offsetParent===null)return;const id=el.id,j=+id.slice(1),full=id[0]==='v'?R[j].n:id[0]==='z'?R[j].w:shown(j),tx=el.firstElementChild,mo=el.lastElementChild,fc=document.activeElement===mo;
 tx.textContent=full;mo.hidden=true;const max=(parseFloat(getComputedStyle(el).lineHeight)||21)*3+2;if(el.offsetHeight<=max)return;
